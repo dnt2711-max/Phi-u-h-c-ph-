@@ -79,6 +79,8 @@ body:has(#wmc:not(:checked)) .stu:before{display:none}
 .pk-g b{font-size:10px;color:var(--mute);text-align:center;font-weight:600}
 .pk-g button{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:13px;color:var(--ink);padding:0;cursor:pointer;touch-action:manipulation}
 .pk-g button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.pk-q{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--mute)}
+.pk-q button{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;min-height:34px;cursor:pointer;touch-action:manipulation}
 .pk-h{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
 .pk-h span{font-weight:700;font-size:13px;color:var(--acc)}
 .pk-g .pk-h button{aspect-ratio:auto;width:44px;height:34px;font-size:18px;line-height:1}
@@ -113,7 +115,7 @@ body:has(#wmc:not(:checked)) .stu:before{display:none}
         <div class="f"><b>Lớp:</b><span data-k="lop" contenteditable="true">Lớp 9</span></div>
         <div class="sub">Ngày học (<b id="cnt">0</b> buổi)</div>
         <div class="dates" id="dates"></div>
-        <div class="pk open" id="pk"><button type="button" class="pk-btn" id="pkb" onclick="pkt()">Ẩn lịch chọn ngày</button><div class="pk-g" id="pkg"></div></div>
+        <div class="pk open" id="pk"><button type="button" class="pk-btn" id="pkb" onclick="pkt()">Ẩn lịch chọn ngày</button><div class="pk-q"><span>Số buổi:</span><button type="button" onclick="setN(8)">8</button><button type="button" onclick="setN(12)">12</button><button type="button" onclick="setN(16)">16</button><button type="button" onclick="addDate()">+1</button><button type="button" onclick="setN(0)">Xóa hết</button></div><div class="pk-g" id="pkg"></div></div>
         <div class="sub">Nhận xét chung</div>
         <div class="note" data-k="note" contenteditable="true" data-ph="Nhập nhận xét chung về học sinh tại đây..."></div>
       </div>
