@@ -79,6 +79,9 @@ body:has(#wmc:not(:checked)) .stu:before{display:none}
 .pk-g b{font-size:10px;color:var(--mute);text-align:center;font-weight:600}
 .pk-g button{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:13px;color:var(--ink);padding:0;cursor:pointer;touch-action:manipulation}
 .pk-g button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.pk-h{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.pk-h span{font-weight:700;font-size:13px;color:var(--acc)}
+.pk-g .pk-h button{aspect-ratio:auto;width:44px;height:34px;font-size:18px;line-height:1}
 .ov{position:fixed;inset:0;background:rgba(10,20,40,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:99}
 .ov img{max-width:100%;max-height:76vh;border-radius:12px}
 .ov p{color:#fff;font-size:14px;margin:0;text-align:center}
@@ -186,18 +189,24 @@ el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault()
 function curM(){return parseInt(document.getElementById('mo').textContent.replace(/\D/g,''),10)||0}
 function curY(){return parseInt(document.getElementById('yr').textContent.replace(/\D/g,''),10)||new Date().getFullYear()}
 function chipDay(c){var m=/^(\d{1,2})\/(\d{1,2})$/.exec(c.firstChild.textContent.trim());return m?[+m[2],+m[1]]:null}
-function rp(){var g=document.getElementById('pkg');if(!g)return;var mo=curM();g.innerHTML='';if(mo<1||mo>12){g.innerHTML='<i style="grid-column:1/-1;font-size:12px;color:var(--mute)">Nhập tháng 1-12 ở tiêu đề để chọn ngày</i>';return}
+function rp(){var g=document.getElementById('pkg');if(!g)return;var mo=pm();g.innerHTML='';if(mo<1||mo>12){g.innerHTML='<i style="grid-column:1/-1;font-size:12px;color:var(--mute)">Nhập tháng 1-12 ở tiêu đề để chọn ngày</i>';return}
 var on={};Array.prototype.forEach.call(box.children,function(c){var x=chipDay(c);if(x&&x[0]===mo)on[x[1]]=1});
+var h=document.createElement('div');h.className='pk-h';h.innerHTML='<button type="button" onclick="pnav(-1)">‹</button><span>Tháng '+mo+'/'+py()+'</span><button type="button" onclick="pnav(1)">›</button>';g.appendChild(h);
 ['T2','T3','T4','T5','T6','T7','CN'].forEach(function(t){var b=document.createElement('b');b.textContent=t;g.appendChild(b)});
-var y=curY(),n=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7;
+var y=py(),n=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7;
 for(var i=0;i<off;i++)g.appendChild(document.createElement('span'));
 for(var d=1;d<=n;d++){(function(d){var b=document.createElement('button');b.type='button';b.textContent=d;if(on[d])b.className='on';b.onclick=function(){tgl(d)};g.appendChild(b)})(d)}}
-function sortChips(){var a=Array.prototype.slice.call(box.children);a.sort(function(p,q){var x=chipDay(p),y=chipDay(q);if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;return x[0]-y[0]||x[1]-y[1]});a.forEach(function(c){box.appendChild(c)})}
-function tgl(d){var mo=curM(),hit=null,empty=null;Array.prototype.forEach.call(box.children,function(c){var x=chipDay(c);if(x&&x[0]===mo&&x[1]===d)hit=c;if(!empty&&!c.firstChild.textContent.trim())empty=c});
+function sortChips(){var a=Array.prototype.slice.call(box.children);a.sort(function(p,q){var x=chipDay(p),y=chipDay(q);if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;return sk(x)-sk(y)});a.forEach(function(c){box.appendChild(c)})}
+function tgl(d){var mo=pm(),hit=null,empty=null;Array.prototype.forEach.call(box.children,function(c){var x=chipDay(c);if(x&&x[0]===mo&&x[1]===d)hit=c;if(!empty&&!c.firstChild.textContent.trim())empty=c});
 if(hit){hit.remove()}else{var txt=p2(d)+'/'+p2(mo);if(empty){empty.firstChild.textContent=txt}else{chip(txt)}}
 sortChips();cnt()}
+var pM=0,pY=0;
+function pm(){return pM||curM()}
+function py(){return pY||curY()}
+function pnav(k){var m=pm()+k,y=py();if(m<1){m=12;y--}if(m>12){m=1;y++}pM=m;pY=y;rp()}
+function sk(x){var b=curM()||1;return ((x[0]-b+14)%12)*100+x[1]}
 function pkt(){var p=document.getElementById('pk');p.classList.toggle('open');document.getElementById('pkb').textContent=p.classList.contains('open')?'Ẩn lịch chọn ngày':'Chọn ngày bằng lịch'}
-['mo','yr'].forEach(function(id){document.getElementById(id).addEventListener('input',rp)});
+['mo','yr'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){pM=0;pY=0;rp()})});
 rp();
 function setWm(u){document.getElementById('wms').textContent=u?'.stu:before{background-image:url("'+u+'")!important}':''}
 function wmdef(){setWm('');try{localStorage.removeItem('dnt:wmimg')}catch(e){}}
