@@ -17,7 +17,12 @@ body{margin:0;background:var(--bg);font-family:Tahoma,Verdana,"Segoe UI",sans-se
 .tools span{align-self:center}
 .tools button,.tools .sw{min-height:38px;touch-action:manipulation}
 .tools .sw{display:flex;align-items:center;gap:6px;background:var(--acc2);color:#fff;border-radius:8px;padding:0 12px;cursor:pointer}
-.tools .sw input{width:18px;height:18px}
+.tools .sw{position:relative;gap:8px}
+.tools .sw input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.tools .sw i{width:38px;height:22px;border-radius:11px;background:rgba(255,255,255,.35);position:relative;flex:none;transition:background .2s}
+.tools .sw i:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.tools .sw input:checked+i{background:#e9c46a}
+.tools .sw input:checked+i:after{left:18px}
 .tools .lb{background:var(--acc2);color:#fff;border-radius:8px;padding:0 12px;display:flex;align-items:center;min-height:38px;cursor:pointer;touch-action:manipulation}
 .qr label{display:flex;align-items:center;justify-content:center;width:100%;height:100%;cursor:pointer;text-align:center;padding:6px}
 .tools select{border-radius:8px;border:1px solid var(--line);padding:6px 8px;font:inherit;background:#fff;color:var(--ink)}
@@ -26,6 +31,8 @@ body{margin:0;background:var(--bg);font-family:Tahoma,Verdana,"Segoe UI",sans-se
 .top{background:linear-gradient(120deg,#0b1f4d 0%,#1d4a96 50%,#6e9de0 100%);color:#fff;padding:16px 18px 18px}
 .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#dbe7fb}
 h1{margin:10px 0 0;text-align:center;font-family:Tahoma,Verdana,sans-serif;font-weight:700;font-size:24px;letter-spacing:.8px;color:#fff;text-shadow:0 1px 3px rgba(0,20,60,.35)}
+.meta input{background:transparent;border:0;color:inherit;font:inherit;padding:0 2px;margin:0;outline:none;border-radius:4px;min-width:5ch}
+.meta input:focus{background:#fff9e6;color:var(--ink);box-shadow:0 0 0 2px var(--gold)}
 .body{padding:16px 16px 6px;display:grid;gap:12px}
 .row2{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;align-items:stretch}
 @media(max-width:520px){.row2{grid-template-columns:1fr}}
@@ -41,6 +48,8 @@ body:has(#wmc:not(:checked)) .stu:before{display:none}
 .total{display:flex;flex-direction:column;justify-content:center;text-align:center;color:#fff;background:linear-gradient(160deg,#0b1f4d 0%,#1d4a96 55%,#6e9de0 100%);border-color:#1d4a96}
 .total h3{color:#c9dbf8}
 .amount{font-family:Tahoma,Verdana,sans-serif;font-size:26px;font-weight:700;color:#ffeab0}
+.amount span{display:inline-block;min-width:2ch}
+.cur{font-size:.5em;font-weight:600;margin-left:6px;letter-spacing:.8px;opacity:.9}
 .qr{width:var(--qw,140px);max-width:100%;aspect-ratio:var(--qr,1/1);min-height:60px;margin:8px auto;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--mute);font-size:12px;cursor:pointer;border:2px dashed var(--gold)}
 .qr img{width:100%;height:100%;object-fit:contain;transform-origin:center;touch-action:none;user-select:none;-webkit-user-drag:none}
 .qr.has{cursor:grab}
@@ -53,7 +62,7 @@ body:has(#wmc:not(:checked)) .stu:before{display:none}
 .chip:hover i{display:block}
 .chip span{display:block;min-height:1.3em}
 .chip span:empty:before{content:"dd/mm";color:#a9b8d0}
-.note{min-height:96px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.note{min-height:40px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;line-height:1.5;white-space:pre-wrap}
 .note:empty:before{content:attr(data-ph);color:#a3bab2}
 .sched{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:420px){.sched{grid-template-columns:1fr}}
@@ -62,52 +71,63 @@ body:has(#wmc:not(:checked)) .stu:before{display:none}
 [contenteditable]{outline:none;border-radius:4px}
 [contenteditable]:focus{background:#fff9e6;color:var(--ink);box-shadow:0 0 0 2px var(--gold)}
 .exporting .chip span:empty:before,.exporting .note:empty:before{content:""}
+.exporting .pk{display:none}
+.pk{margin-top:8px}
+.pk-btn{background:none;border:1px dashed var(--acc);color:var(--acc);border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer;width:100%;touch-action:manipulation}
+.pk-g{display:none;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.pk.open .pk-g{display:grid}
+.pk-g b{font-size:10px;color:var(--mute);text-align:center;font-weight:600}
+.pk-g button{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:13px;color:var(--ink);padding:0;cursor:pointer;touch-action:manipulation}
+.pk-g button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
 .ov{position:fixed;inset:0;background:rgba(10,20,40,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:99}
 .ov img{max-width:100%;max-height:76vh;border-radius:12px}
 .ov p{color:#fff;font-size:14px;margin:0;text-align:center}
 .ov button{background:#fff;color:#1b2a48;border:0;border-radius:8px;padding:8px 18px;font:inherit;cursor:pointer}
-@media print{.chip span:empty:before{content:""}body{background:#fff;padding:0}.tools{display:none}.card{box-shadow:none}.chip i{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.pk{display:none}.chip span:empty:before{content:""}body{background:#fff;padding:0}.tools{display:none}.card{box-shadow:none}.chip i{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<style id="wms"></style>
 </head>
 <body>
 <div class="tools">
-  <button id="exp" onclick="expo()" style="background:#c9a24a;color:#1b2a48;font-weight:700">Tải ảnh phiếu (PNG)</button><span>Số buổi:</span><button onclick="setN(8)">8</button><button onclick="setN(12)">12</button><button onclick="setN(16)">16</button><button onclick="addDate()">+1 buổi</button>
+  <button id="exp" onclick="expo()" style="background:#c9a24a;color:#1b2a48;font-weight:700">Tải ảnh phiếu (PNG)</button>
   <label class="lb" for="file">Tải ảnh QR</label>
-  <span>Cắt QR (kéo ảnh để dời):</span><input type="range" id="qz" min="100" max="400" value="100" oninput="qt()"><button onclick="qreset()">Đặt lại</button><button id="clr">Xóa thông tin đã lưu</button><label class="sw"><input type="checkbox" id="wmc" checked onchange="wmt()"> Watermark</label><span>Độ đậm:</span><input type="range" id="wmr" min="2" max="30" value="8" oninput="wmo()">
-  <span>Gõ số vào ô ngày: chỉ cần 4 (tự thành 04/tháng) hoặc 0408. Bấm Enter để sang ô tiếp. Rê chuột vào ô để xóa.</span>
+  <span>Cắt QR (kéo ảnh để dời):</span><input type="range" id="qz" min="100" max="400" value="100" oninput="qt()"><button onclick="qreset()">Đặt lại</button><button id="clr">Xóa thông tin đã lưu</button><label class="sw"><input type="checkbox" id="wmc" checked onchange="wmt()"><i></i>Watermark</label><span>Độ đậm:</span><input type="range" id="wmr" min="2" max="30" value="8" oninput="wmo()"><label class="lb" for="wfile">Đổi ảnh watermark</label><button onclick="wmdef()">Logo mặc định</button>
+  <span>Chạm vào ngày trong lịch ở phiếu để chọn buổi học, chạm lần nữa để bỏ. Có thể gõ số vào ô ngày để sửa.</span>
 </div>
 <input id="file" type="file" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<input id="wfile" type="file" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
 <div class="card">
   <div class="top">
-    <div class="meta"><span>GV: <span data-k="gv" contenteditable="true">Nguyễn Văn A</span></span><span>SĐT: <span data-k="sdt" contenteditable="true">0900 000 000</span></span></div>
-    <h1>HỌC PHÍ THÁNG <span id="mo" contenteditable="true">8</span>/<span contenteditable="true">2026</span></h1>
+    <div class="meta"><span>GV: <span data-k="gv" contenteditable="true">Nguyễn Văn A</span></span><span>SĐT: <input id="sdt" type="tel" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="0900 000 000"></span></div>
+    <h1>HỌC PHÍ THÁNG <span id="mo" data-k="mo" data-m="digits" contenteditable="true">8</span>/<span id="yr" data-k="yr" data-m="digits" contenteditable="true">2026</span></h1>
   </div>
   <div class="body">
     <div class="row2">
       <div class="box stu">
         <h3>Thông tin học sinh</h3>
-        <div class="f"><b>Họ và tên:</b><span class="b" contenteditable="true">Nguyễn Văn B</span></div>
-        <div class="f"><b>Lớp:</b><span contenteditable="true">Lớp 9</span></div>
+        <div class="f"><b>Họ và tên:</b><span class="b" data-k="hs" contenteditable="true">Nguyễn Văn B</span></div>
+        <div class="f"><b>Lớp:</b><span data-k="lop" contenteditable="true">Lớp 9</span></div>
         <div class="sub">Ngày học (<b id="cnt">0</b> buổi)</div>
         <div class="dates" id="dates"></div>
+        <div class="pk open" id="pk"><button type="button" class="pk-btn" id="pkb" onclick="pkt()">Ẩn lịch chọn ngày</button><div class="pk-g" id="pkg"></div></div>
         <div class="sub">Nhận xét chung</div>
-        <div class="note" contenteditable="true" data-ph="Nhập nhận xét chung về học sinh tại đây..."></div>
+        <div class="note" data-k="note" contenteditable="true" data-ph="Nhập nhận xét chung về học sinh tại đây..."></div>
       </div>
       <div class="box total">
         <h3>Tổng học phí</h3>
-        <div class="amount" contenteditable="true">1.000.000 đ</div>
+        <div class="amount"><span data-k="amt" data-m="money" contenteditable="true">1.000.000</span><small class="cur">VND</small></div>
         <div class="qr" id="qr"><label for="file">Bấm để tải mã QR</label></div>
         <div class="bank">
           Ngân hàng: <span data-k="bank" contenteditable="true">Tên ngân hàng</span><br>
-          Số TK: <span data-k="stk" contenteditable="true">0000000000</span><br>
+          Số TK: <span data-k="stk" data-m="digits" contenteditable="true">0000000000</span><br>
           Chủ TK: <span data-k="ctk" contenteditable="true">NGUYEN VAN A</span>
         </div>
       </div>
     </div>
 
   </div>
-  <div class="foot" contenteditable="true">Phụ huynh vui lòng kiểm tra thông tin học phí và lịch học. Cảm ơn quý phụ huynh!</div>
+  <div class="foot" data-k="foot" contenteditable="true">Phụ huynh vui lòng kiểm tra thông tin học phí và buổi học. Cảm ơn quý phụ huynh!</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -115,7 +135,7 @@ body:has(#wmc:not(:checked)) .stu:before{display:none}
 var box=document.getElementById('dates');
 function chip(t){
   var d=document.createElement('div');d.className='chip';
-  var s=document.createElement('span');s.contentEditable='true';s.textContent=t||'';s.setAttribute('inputmode','numeric');s.onblur=function(){fmt(s)};s.onfocus=function(){var r=document.createRange();r.selectNodeContents(s);var g=getSelection();g.removeAllRanges();g.addRange(r)};s.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var n=d.nextElementSibling;if(n)n.firstChild.focus();else s.blur()}};
+  var s=document.createElement('span');s.contentEditable='true';s.textContent=t||'';s.setAttribute('inputmode','numeric');s.oninput=saveDates;s.onblur=function(){fmt(s);saveDates()};s.onfocus=function(){var r=document.createRange();r.selectNodeContents(s);var g=getSelection();g.removeAllRanges();g.addRange(r)};s.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var n=d.nextElementSibling;if(n)n.firstChild.focus();else s.blur()}};
   var x=document.createElement('i');x.textContent='×';x.onclick=function(){d.remove();cnt()};
   d.appendChild(s);d.appendChild(x);box.appendChild(d);cnt();
 }
@@ -133,7 +153,9 @@ q.addEventListener('wheel',function(e){if(!qimg())return;e.preventDefault();qzv=
 })();
 function p2(x){return ('0'+x).slice(-2)}
 function fmt(s){var m=document.getElementById('mo').textContent.replace(/\D/g,'');var v=s.textContent.replace(/\D/g,'');if(!v){s.textContent='';return}var dd,mm;if(v.length<=2){dd=v;mm=m}else if(v.length==3){dd=v.slice(0,1);mm=v.slice(1)}else{dd=v.slice(0,2);mm=v.slice(2,4)}s.textContent=p2(dd)+(mm?'/'+p2(mm):'')}
-function cnt(){document.getElementById('cnt').textContent=box.children.length}
+var ready=false;
+function saveDates(){if(typeof rp==='function')rp();if(!ready)return;sv('dates',JSON.stringify(Array.prototype.map.call(box.children,function(c){return c.firstChild.textContent})))}
+function cnt(){document.getElementById('cnt').textContent=box.children.length;saveDates()}
 function addDate(){chip('')}
 function setN(n){while(box.children.length>n)box.lastChild.remove();while(box.children.length<n)chip('');cnt()}
 ['04/08','07/08','09/08','11/08','14/08','16/08','18/08','21/08'].forEach(chip);
@@ -148,7 +170,39 @@ function ld(k){try{return localStorage.getItem('dnt:'+k)}catch(e){return null}}
 function qsave(){sv('qrv',JSON.stringify([qx,qy,qzv]))}
 function shrink(src,cb){var i=new Image();i.onload=function(){var s=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/png'))};i.onerror=function(){cb(null)};i.src=src}
 function showQR(u){var q=document.getElementById('qr');q.innerHTML='';q.style.border='0';var im=new Image();im.src=u;im.draggable=false;q.appendChild(im);q.classList.add('has');qreset()}
-document.querySelectorAll('[data-k]').forEach(function(el){var k=el.getAttribute('data-k'),v=ld(k);if(v!==null)el.textContent=v;el.addEventListener('input',function(){sv(k,el.textContent)});el.addEventListener('blur',function(){sv(k,el.textContent)})});
+function fmtEl(el,mode){var sel=getSelection(),has=sel.rangeCount&&el.contains(sel.anchorNode),pos=0,raw=el.textContent;
+if(has){var r=sel.getRangeAt(0).cloneRange();r.selectNodeContents(el);r.setEnd(sel.anchorNode,sel.anchorOffset);pos=r.toString().replace(/\D/g,'').length}
+var d=raw.replace(/\D/g,''),out=mode==='money'?d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):d;
+if(out===raw)return;el.textContent=out;
+if(has&&el.firstChild){var c=0,i=0;while(i<out.length&&c<pos){if(/\d/.test(out.charAt(i)))c++;i++}var g=document.createRange();g.setStart(el.firstChild,i);g.collapse(true);sel.removeAllRanges();sel.addRange(g)}}
+document.querySelectorAll('[data-k]').forEach(function(el){var k=el.getAttribute('data-k'),m=el.getAttribute('data-m'),v=ld(k);if(v!==null)el.textContent=v;if(m){el.setAttribute('inputmode','numeric');el.setAttribute('enterkeyhint','done')}function save(){sv(k,el.innerText)}el.addEventListener('input',function(){if(m)fmtEl(el,m);save()});el.addEventListener('blur',save);if(!el.classList.contains('note'))el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();el.blur()}})});
+(function(){var d=ld('dates');if(d){try{var a=JSON.parse(d);box.innerHTML='';a.forEach(function(t){chip(t)})}catch(e){}}ready=true;saveDates()})();
+function fmtPhone(s){var d=String(s).replace(/\D/g,'').slice(0,11);return [d.slice(0,4),d.slice(4,7),d.slice(7)].filter(Boolean).join(' ')}
+function szp(el){el.style.width=(Math.max(el.value.length,4)+1)+'ch'}
+(function(){var el=document.getElementById('sdt'),v=ld('sdt');el.value=fmtPhone(v!==null?v:el.value);szp(el);
+el.addEventListener('input',function(){var before=el.value.slice(0,el.selectionStart||0).replace(/\D/g,'').length,f=fmtPhone(el.value);el.value=f;var c=0,i=0;while(i<f.length&&c<before){if(/\d/.test(f.charAt(i)))c++;i++}try{el.setSelectionRange(i,i)}catch(e){}szp(el);sv('sdt',f)});
+el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();el.blur()}})})();
+(function(){var f=document.querySelector('[data-k=foot]'),v=ld('foot');if(v&&v.indexOf('lịch học')>-1){f.textContent=v.replace('lịch học','buổi học');sv('foot',f.textContent)}})();
+function curM(){return parseInt(document.getElementById('mo').textContent.replace(/\D/g,''),10)||0}
+function curY(){return parseInt(document.getElementById('yr').textContent.replace(/\D/g,''),10)||new Date().getFullYear()}
+function chipDay(c){var m=/^(\d{1,2})\/(\d{1,2})$/.exec(c.firstChild.textContent.trim());return m?[+m[2],+m[1]]:null}
+function rp(){var g=document.getElementById('pkg');if(!g)return;var mo=curM();g.innerHTML='';if(mo<1||mo>12){g.innerHTML='<i style="grid-column:1/-1;font-size:12px;color:var(--mute)">Nhập tháng 1-12 ở tiêu đề để chọn ngày</i>';return}
+var on={};Array.prototype.forEach.call(box.children,function(c){var x=chipDay(c);if(x&&x[0]===mo)on[x[1]]=1});
+['T2','T3','T4','T5','T6','T7','CN'].forEach(function(t){var b=document.createElement('b');b.textContent=t;g.appendChild(b)});
+var y=curY(),n=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7;
+for(var i=0;i<off;i++)g.appendChild(document.createElement('span'));
+for(var d=1;d<=n;d++){(function(d){var b=document.createElement('button');b.type='button';b.textContent=d;if(on[d])b.className='on';b.onclick=function(){tgl(d)};g.appendChild(b)})(d)}}
+function sortChips(){var a=Array.prototype.slice.call(box.children);a.sort(function(p,q){var x=chipDay(p),y=chipDay(q);if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;return x[0]-y[0]||x[1]-y[1]});a.forEach(function(c){box.appendChild(c)})}
+function tgl(d){var mo=curM(),hit=null,empty=null;Array.prototype.forEach.call(box.children,function(c){var x=chipDay(c);if(x&&x[0]===mo&&x[1]===d)hit=c;if(!empty&&!c.firstChild.textContent.trim())empty=c});
+if(hit){hit.remove()}else{var txt=p2(d)+'/'+p2(mo);if(empty){empty.firstChild.textContent=txt}else{chip(txt)}}
+sortChips();cnt()}
+function pkt(){var p=document.getElementById('pk');p.classList.toggle('open');document.getElementById('pkb').textContent=p.classList.contains('open')?'Ẩn lịch chọn ngày':'Chọn ngày bằng lịch'}
+['mo','yr'].forEach(function(id){document.getElementById(id).addEventListener('input',rp)});
+rp();
+function setWm(u){document.getElementById('wms').textContent=u?'.stu:before{background-image:url("'+u+'")!important}':''}
+function wmdef(){setWm('');try{localStorage.removeItem('dnt:wmimg')}catch(e){}}
+document.getElementById('wfile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){e.target.value='';shrink(r.result,function(u){if(!u)return;setWm(u);sv('wmimg',u)})};r.readAsDataURL(f)});
+(function(){var u=ld('wmimg');if(u)setWm(u)})();
 (function(){var u=ld('qr');if(!u)return;var v=[0,0,1];try{v=JSON.parse(ld('qrv'))||v}catch(e){}showQR(u);qx=v[0]||0;qy=v[1]||0;qzv=v[2]||1;document.getElementById('qz').value=Math.round(qzv*100);qap();qsave()})();
 function wmt(){var c=document.getElementById('wmc');document.querySelector('.stu').classList.toggle('nowm',!c.checked);sv('wm',c.checked?'1':'0')}
 function wmo(){var v=document.getElementById('wmr').value;document.querySelector('.stu').style.setProperty('--wm',v/100);sv('wmo',v)}
@@ -166,7 +220,7 @@ async function expo(){
     var im=qimg(),old=null;
     if(im){var q=document.getElementById('qr'),w=q.clientWidth,h=q.clientHeight,k=3,cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.scale(k,k);var s0=Math.min(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*s0*qzv,dh=im.naturalHeight*s0*qzv;x.drawImage(im,w/2+qx-dw/2,h/2+qy-dh/2,dw,dh);old={s:im.src,t:im.style.transform,f:im.style.objectFit};im.src=cv.toDataURL('image/png');im.style.transform='none';im.style.objectFit='fill';try{await im.decode()}catch(e){}}
     var c;
-    try{c=await html2canvas(document.querySelector('.card'),{scale:3,backgroundColor:null,useCORS:true,onclone:function(d){d.body.classList.add('exporting')}})}finally{if(old){im.src=old.s;im.style.transform=old.t;im.style.objectFit=old.f}}
+    try{c=await html2canvas(document.querySelector('.card'),{scale:3,backgroundColor:null,useCORS:true,onclone:function(d){d.body.classList.add('exporting');var o=document.getElementById('sdt'),e=d.getElementById('sdt');if(e&&o){var s=d.createElement('span');s.textContent=o.value;e.parentNode.replaceChild(s,e)}}})}finally{if(old){im.src=old.s;im.style.transform=old.t;im.style.objectFit=old.f}}
     var blob=await new Promise(function(r){c.toBlob(r,'image/png')});
     var nm=slug((document.querySelector('.b')||{}).textContent||'')||'hoc-sinh';
     var fn='hoc-phi-'+nm+'-T'+(document.getElementById('mo').textContent.replace(/\D/g,'')||'')+'.png';
